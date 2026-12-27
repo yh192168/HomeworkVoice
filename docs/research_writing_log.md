@@ -88,3 +88,29 @@ These are separate historical source snapshots, not the same as the current publ
 - Locate dated raw comparison data, if the planned paper-planner experiment was conducted.
 - Locate actual hardware logs and real Whisper/TTS/Teams operation records.
 - Reconcile the original workbook's 70 dates / 434 rows with the report's 65 days / 403 lessons.
+
+
+## 2026-12-27 — Revised manuscript based on the selected survey workbook
+
+### Manuscript revision
+- Replaced `docs/research_paper_draft.md` with the revised manuscript prepared in this conversation.
+- Reorganized the paper around the survey findings, design requirements, code-level prototype review, discussion, and conclusion.
+- The manuscript uses the selected workbook `宿題調査_祝日休日除外_オンライン授業記載.xlsx`: 65 days, 403 lessons, 35 notices, 24 notice-days.
+- Reported method counts: oral 23, printed handout 10, Web 2.
+- Reported deadline count: 「次回」26/35.
+- Reported additional content findings: 15 subjects, 8 notices related to items to bring, and 6 notices explicitly referring to separate materials.
+- The manuscript distinguishes the current public `main` source from historical ZIP snapshots. Code presence is not described as proof of successful hardware or external-service operation.
+- The paper-planner comparison experiment has not been conducted. No comparison results or claims of superiority are reported.
+- Added an English abstract and retained a pending author-grade field for completion by the author.
+
+### Dataset version note
+- The previously audited work file `宿題調査(3).xlsx` contained 70 dates / 434 rows.
+- The newly selected workbook `宿題調査_祝日休日除外_オンライン授業記載.xlsx` contains 65 days / 403 lessons and matches the progress report and interim poster on those totals.
+- The cause of the difference between workbook versions has not been established. The manuscript consistently uses the selected 65-day / 403-lesson version; it does not claim to have explained the older file's difference.
+- Updated `docs/research_data_audit.md` with this source-selection decision and its limitations.
+
+### Remaining checks
+- Verify the bibliographic details and source versions before final submission.
+- Complete the author-grade field and confirm the final school formatting/page requirements.
+- Preserve the planned comparison as future work until an actual experiment and dated measurements exist.
+- Hardware operation remains unverified without dated build, flash, serial, and end-to-end test records.
