@@ -51,3 +51,40 @@ This file records changes to the research manuscript and evidence checks. It dis
 - Confirm actual device operation from dated build/serial/test logs.
 - Verify final school paper specifications and required structure.
 - Confirm exact library, model, firmware, and hardware versions before completing the references.
+
+
+## 2026-12-27 — Archived prototype review and experiment-record preparation
+
+### Additional Library sources reviewed
+- `HomeworkVoice 完成プロジェクト.zip` (17,638 bytes; saved 2026-08-05).
+- `HomeworkVoice 音声認識・Teamsカレンダー対応版.zip` (25,195 bytes; saved 2026-08-05).
+- `HomeworkVoice Atom VoiceS3R完成版.zip` (29,563 bytes; saved 2026-08-05).
+
+These are separate historical source snapshots, not the same as the current public main branch.
+
+### Archived source findings
+- First archive: FastAPI, SQLite, homework CRUD, and a serial/text-based multi-step conversation flow; README states Japanese speech recognition and TTS are not implemented in that snapshot.
+- Second archive: adds faster-whisper transcription, a WAV upload route, and Microsoft Graph calendar integration code.
+- Third archive: contains Atom VoiceS3R recording code, Whisper transcription, SQLite homework storage, multi-step add/list/complete dialog, macOS TTS, and Microsoft Graph calendar integration code.
+- The conversation flow stores subject, deadline, and content one field at a time; it is not general extraction of all fields from one unconstrained sentence.
+- Its deadline normalizer supports 今日, 明日, 明後日, and explicit month/day strings. No implementation was found for resolving 「次回」 from a school timetable or holidays.
+- No homework category or related-material fields were found in the final archive's model.
+- The final archive has an HTTP delete endpoint and a partial delete conversation handler, but the reviewed command-entry path did not reach that delete state; the README and source are not fully aligned.
+
+### Executed checks
+- Executed the final archive's `tests/test_api.py` in an isolated temporary directory: 1 test passed.
+- Optional modules missing from the test environment (faster-whisper and MSAL) were stubbed only because the tested text API route did not invoke them. This test does not verify voice transcription, TTS, Teams, or hardware.
+- Python source syntax compilation: 7 files in archive 1, 10 in archive 2, 12 in archive 3; zero syntax errors.
+- No PlatformIO firmware build, device flash, physical recording, live Whisper inference, or Microsoft Graph login/calendar request was performed.
+
+### Files added or updated
+- Updated `docs/research_paper_draft.md` to distinguish archived software snapshots from the current public main branch.
+- Added `docs/prototype_archive_audit.md` with source/version comparison and test boundaries.
+- Added `docs/comparison_experiment_record_template.md` as a blank data-collection template. It contains no experimental results.
+- Updated the second-draft checklist.
+
+### New unresolved items
+- Determine which software snapshot was used for any actual device trial or comparison study.
+- Locate dated raw comparison data, if the planned paper-planner experiment was conducted.
+- Locate actual hardware logs and real Whisper/TTS/Teams operation records.
+- Reconcile the original workbook's 70 dates / 434 rows with the report's 65 days / 403 lessons.
