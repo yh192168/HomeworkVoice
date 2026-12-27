@@ -114,3 +114,30 @@ These are separate historical source snapshots, not the same as the current publ
 - Complete the author-grade field and confirm the final school formatting/page requirements.
 - Preserve the planned comparison as future work until an actual experiment and dated measurements exist.
 - Hardware operation remains unverified without dated build, flash, serial, and end-to-end test records.
+
+
+## 2026-12-27 — Corrected prototype operation status from researcher confirmation
+
+### Correction to the previous evidence assessment
+
+The prior draft placed too much weight on what could be inferred from the public `HomeworkVoice_latest` folder and the three archived ZIP files. That was incomplete: the repository also documents the M5Stack → GAS → Wit.ai → Google Calendar / Google Sheets workflow, and the researcher has now explicitly confirmed that this is their own program, that they built and used the M5Stack prototype, and that the integrated workflow was tested and operates.
+
+### Confirmed operational facts incorporated into the paper
+- HomeworkVoice is the researcher's own project and source code.
+- The physical prototype is based on M5Stack AtomS3R / M5Atomic-EchoBase (VoiceS3R).
+- The device sends recorded audio to a Google Apps Script web app.
+- GAS forwards the audio to Wit.ai for speech recognition and natural-language analysis.
+- The project uses the recognized intent / entities, including the documented `add_homework`, `task_name`, and `wit/datetime` fields.
+- GAS processes the returned JSON and connects to Google Calendar and Google Sheets for deadline/event and task-history/status handling.
+- The researcher confirms actual use of the prototype and successful operation of the integrated flow.
+
+### Important limits retained
+- This confirmation establishes qualitative operational use; it does not provide a measured recognition accuracy, error rate, response latency, network failure rate, or long-duration reliability result.
+- A paper-planner comparison result has not been supplied or verified, so no comparative superiority claim is made.
+- The repo's local FastAPI / faster-whisper code is a separate diagnostic/development path. It must not be presented as the only system architecture used by the project.
+- GAS deployment scripts, Wit.ai app configuration, API tokens, and private endpoint information should not be committed publicly.
+
+### Files updated
+- `README.md`: added the actual working M5Stack / GAS / Wit.ai architecture and explained the separate diagnostic code path.
+- `docs/research_paper_draft.md`: updated to the third draft, describing actual prototype use and the cloud integration, while keeping performance evaluation separate.
+- `docs/prototype_archive_audit.md`: clarified that the ZIP audit did not assess the live GAS/Wit.ai deployment.
