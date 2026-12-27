@@ -290,7 +290,7 @@ HomeworkVoiceは筆者自身が設計・開発したプログラムであり、�
 
 [12] Google for Developers（2026）“Class CalendarApp”，Google Apps Script Documentation，https://developers.google.com/apps-script/reference/calendar/calendar-app/（2026年12月27日閲覧）．
 
-[13] Google for Developers（2026）“Class Spreadsheet”，Google Apps Script Documentation，https://developers.google.com/apps-script/reference/spreadsheet/spreadsheet（2026年12月27日閲覧）．
+[13] Google for Developers（2026）“Class SpreadsheetApp”，Google Apps Script Documentation，https://developers.google.com/apps-script/reference/spreadsheet/spreadsheet-app（2026年12月27日閲覧）．
 
 [14] wit-ai（2026）“node-wit: Node.js SDK for Wit.ai”，GitHub，https://github.com/wit-ai/node-wit（2026年12月27日閲覧）．
 
