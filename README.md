@@ -1,4 +1,27 @@
-# HomeworkVoice VoiceS3R 最新診断統合版
+# HomeworkVoice — M5Stack × Wit.ai × Google Apps Script
+
+## 実際に使用しているシステム構成
+
+HomeworkVoiceは筆者自身が設計・開発している宿題整理ツールである。M5Stack AtomS3R系（M5Atomic-EchoBase／VoiceS3R）を音声入力端末として試作し、Wit.aiとGoogle Apps Script（GAS）、Googleカレンダー、Googleスプレッドシートを連携させる構成を実際に使用している。筆者はM5Stack実機を用いて一連の処理が動作することを確認した。
+
+処理は次の順で行う。
+
+1. M5Stackで音声を取得し、音声データをGASのWebアプリへHTTPS POSTで送信する。
+2. GASの`doPost(e)`が音声を受け取り、`UrlFetchApp`でWit.ai Speech APIへ転送する。
+3. Wit.aiが音声認識と自然言語解析を行い、発話内容、意図、エンティティを返す。
+4. GASが結果を解析し、期限情報を日付として扱える形式に整え、GoogleカレンダーとGoogleスプレッドシートへ連携する。
+5. GASからJSON形式の処理結果をM5Stackへ返す。
+
+本構成はPCやローカルサーバーを常時必要としないが、Wi-Fi／インターネット接続、GAS、Wit.ai、Googleサービスを必要とする。オフライン単独動作ではない。
+
+## リポジトリ内の診断用コードについて
+
+`HomeworkVoice_latest/`には、ES8311の初期化、マイク入力のRMS監視、WAV送信、ローカルFastAPI／Whisperを利用する診断・開発用コードも含まれる。このローカルサーバー経路は、上記のGAS／Wit.ai連携による実使用構成と同一ではない。フォルダ内のREADMEは診断用コードの説明であり、それだけを見てHomeworkVoice全体の稼働構成を判断しないこと。
+
+Wit.aiアプリ設定、GAS側スクリプト、Webアプリのデプロイ情報、APIトークン、Wi-Fi認証情報などの秘密情報は公開リポジトリに保存しない。
+
+---
+
 
 VoiceS3R内蔵ES8311をM5Atomic-EchoBaseのI2S/codec初期化で利用し、存在しないPI4IOE 0x43による`init=false`を診断表示しつつ、NS4150BをGPIO18で直接制御します。
 
