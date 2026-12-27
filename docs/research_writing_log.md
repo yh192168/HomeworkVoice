@@ -141,3 +141,12 @@ The prior draft placed too much weight on what could be inferred from the public
 - `README.md`: added the actual working M5Stack / GAS / Wit.ai architecture and explained the separate diagnostic code path.
 - `docs/research_paper_draft.md`: updated to the third draft, describing actual prototype use and the cloud integration, while keeping performance evaluation separate.
 - `docs/prototype_archive_audit.md`: clarified that the ZIP audit did not assess the live GAS/Wit.ai deployment.
+
+
+### Final consistency pass — 2026-12-27
+
+- Updated the root README to make the active M5Stack → GAS → Wit.ai → Google Calendar / Google Sheets route explicit.
+- Separated the local FastAPI / Whisper diagnostic path from the working cloud-connected prototype.
+- Clarified that the prototype depends on Wi-Fi and cloud services; “no local PC/server required” does not mean offline standalone operation.
+- Corrected the Apps Script reference in the manuscript to the official `SpreadsheetApp` documentation.
+- Rechecked the paper's statements: physical prototype use and basic operation are stated as confirmed; recognition accuracy, latency, failure rate, and paper-planner comparison are still marked as not quantitatively measured.
